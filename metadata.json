@@ -1,0 +1,6 @@
+{
+  "name": "Chalkline",
+  "description": "An interactive AI whiteboard tutor that explains topics step by step with animated hand-drawn diagrams, computed math graphs, voice narration, follow-up chat, and quizzes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

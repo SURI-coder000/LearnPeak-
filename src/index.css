@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAF9F6;
+    color: #1C1F26;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Studio drafting paper dot-grid background for whiteboard container */
+.whiteboard-paper {
+  background-color: #FFFEFA;
+  background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Smooth SVG stroke drawing animation */
+@keyframes chalkline-draw {
+  from {
+    stroke-dashoffset: var(--path-length, 1000);
+    opacity: 0.9;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* Smooth text & label fade-in animation */
+@keyframes chalkline-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fill settle animation after stroke draws */
+@keyframes chalkline-fill {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-chalk-stroke {
+  stroke-dasharray: var(--path-length, 1000);
+  stroke-dashoffset: var(--path-length, 1000);
+  animation: chalkline-draw var(--draw-duration, 650ms) cubic-bezier(0.22, 1, 0.36, 1) var(--draw-delay, 0ms) forwards;
+}
+
+.animate-chalk-fade {
+  opacity: 0;
+  animation: chalkline-fade 420ms cubic-bezier(0.16, 1, 0.3, 1) var(--draw-delay, 0ms) forwards;
+}
+
+.animate-chalk-fill {
+  opacity: 0;
+  animation: chalkline-fill 360ms ease-out var(--fill-delay, 250ms) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-chalk-stroke {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    animation: none;
+    opacity: 1;
+  }
+  .animate-chalk-fade,
+  .animate-chalk-fill {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
